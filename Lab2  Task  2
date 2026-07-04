@@ -1,0 +1,14 @@
+.data
+num1: .byte 5
+target: .byte 0
+
+.text 
+
+lb $t0, num1
+la $t1, target
+
+sb $t0, 0($t1)
+lb $t0, 0($t1)
+
+li $v0,10
+syscall 

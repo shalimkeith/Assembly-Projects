@@ -1,0 +1,47 @@
+.data
+msg1: .asciiz "\nMethod 1 (SLT/XORI): Carry flag is now 0"
+msg2: .asciiz "\nMethod 2 (ANDI): Carry flag is now 0"
+msg3: .asciiz "\nMethod 3 (OR): Carry flag is now 0"
+msg4: .asciiz "\nMethod 4 (SUB/SLT): Borrow flag is now 0"
+msg5: .asciiz "\nMethod 5 (MOVE): Carry flag is now 0"
+
+.text
+# Method 1
+add $t0, $t1, $t2
+slt $t3, $t0, $t1
+xori $t3, $t3, 1
+li $v0, 4
+la $a0, msg1
+syscall
+
+# Method 2
+add $t0, $t1, $t2
+andi $t3, $t3, 0
+li $v0, 4
+la $a0, msg2
+syscall
+
+# Method 3
+add $t0, $t1, $t2
+or $t3, $t3, $zero
+li $v0, 4
+la $a0, msg3
+syscall
+
+# Method 4
+sub $t0, $t1, $t2
+slt $t3, $t1, $t2
+xori $t3, $t3, 1
+li $v0, 4
+la $a0, msg4
+syscall
+
+# Method 5
+add $t0, $t1, $t2
+move $t3, $zero
+li $v0, 4
+la $a0, msg5
+syscall
+
+li $v0, 10
+syscall
